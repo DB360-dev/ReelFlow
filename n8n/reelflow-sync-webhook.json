@@ -1,0 +1,427 @@
+{
+  "name": "ReelFlow — Frontend Sync Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reelflow-sync",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-1680, -320],
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "name": "ReelFlow Sync Webhook",
+      "webhookId": "reelflow-sync"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst body = item.body ?? item;\nconst headers = item.headers ?? {};\n\nconst action = body.action || 'sync';\nconst userId = body.user_id;\nconst channelId = body.channel_id || null;\nconst authHeader = headers.authorization || headers.Authorization || '';\n\nif (!userId) {\n  throw new Error('Missing user_id in request body');\n}\n\nreturn [{\n  json: {\n    action,\n    user_id: userId,\n    channel_id: channelId,\n    auth_token: authHeader.replace(/^Bearer\\s+/i, ''),\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-1440, -320],
+      "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "name": "Parse Sync Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "sync-action-check",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "sync",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-1200, -320],
+      "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "name": "IF — Sync Action"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1u6628NvSRsNIr3NWaqgUsdfMmQdB7C66YNpju65QIdM",
+          "mode": "list",
+          "cachedResultName": "Youtube Automation Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u6628NvSRsNIr3NWaqgUsdfMmQdB7C66YNpju65QIdM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u6628NvSRsNIr3NWaqgUsdfMmQdB7C66YNpju65QIdM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [-960, -400],
+      "id": "d4e5f6a7-b8c9-0123-def0-234567890123",
+      "name": "Get All Pipeline Rows",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZGgpY48iPr26Thyu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const sync = $('Parse Sync Request').first().json;\nconst userId = sync.user_id;\nconst channelFilter = sync.channel_id;\n\nconst STATUS_MAP = {\n  approved: 'topic',\n  scripted: 'scripting',\n  voiced: 'voiceover',\n  footage_ready: 'footage',\n  assembled: 'editing',\n  ready: 'scheduled',\n  published: 'published',\n  blocked: 'blocked',\n};\n\nconst CHANNEL_META = {\n  finance: { name: 'Finance', color: 'var(--amber)' },\n  ai_tech: { name: 'AI Tech', color: 'var(--cyan)' },\n  mindset: { name: 'Mindset', color: 'var(--mint)' },\n};\n\nfunction toArray(value) {\n  if (Array.isArray(value)) return value.filter(Boolean);\n  if (!value || value === '') return [];\n  return String(value).split(',').map((s) => s.trim()).filter(Boolean);\n}\n\nfunction toNumber(value) {\n  if (value === null || value === undefined || value === '') return null;\n  const n = Number(value);\n  return Number.isFinite(n) ? n : null;\n}\n\nconst rows = $input.all()\n  .map((item) => item.json)\n  .filter((row) => row.topic_id)\n  .filter((row) => !channelFilter || row.channel === channelFilter);\n\nconst videos = rows.map((row) => ({\n  user_id: userId,\n  topic_id: row.topic_id,\n  channel: row.channel || null,\n  niche: row.niche || null,\n  topic: row.topic || null,\n  status: STATUS_MAP[row.status] || 'topic',\n  script: row.script || null,\n  voice_file: row.voice_file || null,\n  footage_urls: toArray(row.footage_urls),\n  video_file: row.video_file || null,\n  thumbnail_file: row.thumbnail_file || null,\n  yt_title: row.yt_title || null,\n  yt_description: row.yt_description || null,\n  yt_tags: toArray(row.yt_tags),\n  yt_video_id: row.yt_video_id || null,\n  scheduled_date: row.scheduled_date || null,\n  views_48h: toNumber(row.views_48h),\n  ctr: toNumber(row.ctr),\n  notes: row.notes || null,\n}));\n\nconst channelIds = [...new Set(rows.map((r) => r.channel).filter(Boolean))];\nconst channels = channelIds.map((id) => ({\n  user_id: userId,\n  id,\n  name: CHANNEL_META[id]?.name || id,\n  color: CHANNEL_META[id]?.color || 'var(--amber)',\n  last_synced_at: new Date().toISOString(),\n}));\n\nreturn [{\n  json: {\n    user_id: userId,\n    videos,\n    channels,\n    videos_synced: videos.length,\n    channels_synced: channels.length,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-720, -400],
+      "id": "e5f6a7b8-c9d0-1234-ef01-345678901234",
+      "name": "Map Sheet to Supabase"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has-channels",
+              "leftValue": "={{ $json.channels_synced }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-480, -480],
+      "id": "f6a7b8c9-d0e1-2345-f012-456789012345",
+      "name": "IF — Has Channels"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/channels?on_conflict=user_id,id",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "REPLACE_WITH_SUPABASE_SERVICE_ROLE_KEY"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer REPLACE_WITH_SUPABASE_SERVICE_ROLE_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Map Sheet to Supabase').first().json.channels) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [-240, -560],
+      "id": "a7b8c9d0-e1f2-3456-0123-567890123456",
+      "name": "Upsert Channels (Supabase)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has-videos",
+              "leftValue": "={{ $json.videos_synced }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-480, -320],
+      "id": "b8c9d0e1-f2a3-4567-1234-678901234567",
+      "name": "IF — Has Videos"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos?on_conflict=user_id,topic_id",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "REPLACE_WITH_SUPABASE_SERVICE_ROLE_KEY"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer REPLACE_WITH_SUPABASE_SERVICE_ROLE_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Map Sheet to Supabase').first().json.videos) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [-240, -320],
+      "id": "c9d0e1f2-a3b4-5678-2345-789012345678",
+      "name": "Upsert Videos (Supabase)"
+    },
+    {
+      "parameters": {
+        "jsCode": "const mapped = $('Map Sheet to Supabase').first().json;\nreturn [{\n  json: {\n    ok: true,\n    action: 'sync',\n    user_id: mapped.user_id,\n    channel_id: $('Parse Sync Request').first().json.channel_id,\n    videos_synced: mapped.videos_synced,\n    channels_synced: mapped.channels_synced,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, -320],
+      "id": "d0e1f2a3-b4c5-6789-3456-890123456789",
+      "name": "Build Sync Response"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [240, -320],
+      "id": "e1f2a3b4-c5d6-7890-4567-901234567890",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ok: false,\n    error: 'Unsupported action. Use action=\\\"sync\\\".',\n    action: $('Parse Sync Request').first().json.action,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-960, -160],
+      "id": "f2a3b4c5-d6e7-8901-5678-012345678901",
+      "name": "Unsupported Action Response"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [-720, -160],
+      "id": "a3b4c5d6-e7f8-9012-6789-123456789012",
+      "name": "Respond Error"
+    }
+  ],
+  "connections": {
+    "ReelFlow Sync Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Sync Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Sync Request": {
+      "main": [
+        [
+          {
+            "node": "IF — Sync Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — Sync Action": {
+      "main": [
+        [
+          {
+            "node": "Get All Pipeline Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unsupported Action Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Pipeline Rows": {
+      "main": [
+        [
+          {
+            "node": "Map Sheet to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Sheet to Supabase": {
+      "main": [
+        [
+          {
+            "node": "IF — Has Channels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — Has Channels": {
+      "main": [
+        [
+          {
+            "node": "Upsert Channels (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF — Has Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Channels (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "IF — Has Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — Has Videos": {
+      "main": [
+        [
+          {
+            "node": "Upsert Videos (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Sync Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Videos (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "Build Sync Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Sync Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unsupported Action Response": {
+      "main": [
+        [
+          {
+            "node": "Respond Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "05b31760ab4f73d18e22414f1978b41a986ca31e2338a9675dd3e4046b85936f"
+  }
+}
