@@ -19,7 +19,7 @@ export default function VideoDetail() {
   const { topicId } = useParams();
   const navigate = useNavigate();
   const { videos, loading } = useVideos();
-  const channels = useChannels();
+  const { channels } = useChannels();
 
   const video = videos.find((v) => v.topic_id === topicId);
   const ch = channels.find((c) => c.id === video?.channel) || { name: video?.channel, color: "var(--text-dim)" };

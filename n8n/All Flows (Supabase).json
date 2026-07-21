@@ -1,0 +1,1851 @@
+{
+  "name": "All Flows (Supabase)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reelflow-all-flows",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "58f9edf0-21b1-4f28-982c-57e51e563b45",
+      "name": "ReelFlow Automation Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1600,
+        -80
+      ],
+      "webhookId": "f6b0f48f-3fdd-4223-8be1-dd24b52dd219"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "fd3bc651-3c8a-46df-8a8b-bb015c43f1ec",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -1456,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "eq.approved"
+            },
+            {
+              "name": "select",
+              "value": "id,topic_id,topic,niche,channel,status,script,voice_file,footage_urls,video_file,thumbnail_file,notes,created_at"
+            },
+            {
+              "name": "order",
+              "value": "created_at.asc"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7bb1aec7-336f-460f-8b03-7b1e72a5af8d",
+      "name": "Read Approved",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -1200,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "eq.scripted"
+            },
+            {
+              "name": "select",
+              "value": "id,topic_id,topic,niche,channel,status,script,voice_file,footage_urls,video_file,thumbnail_file,notes,created_at"
+            },
+            {
+              "name": "order",
+              "value": "created_at.asc"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7af367ec-43fc-4b92-94ef-374f3780f233",
+      "name": "Read Scripted",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        304,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "eq.voiced"
+            },
+            {
+              "name": "select",
+              "value": "id,topic_id,topic,niche,channel,status,script,voice_file,footage_urls,video_file,thumbnail_file,notes,created_at"
+            },
+            {
+              "name": "order",
+              "value": "created_at.asc"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3ad7a189-cb8b-4c15-b03b-6fef3c2ff249",
+      "name": "Read Voiced",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1312,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "eq.footage_ready"
+            },
+            {
+              "name": "select",
+              "value": "id,topic_id,topic,niche,channel,status,script,voice_file,footage_urls,video_file,thumbnail_file,notes,created_at"
+            },
+            {
+              "name": "order",
+              "value": "created_at.asc"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c5837660-4576-443d-b2ba-d64aa0e74754",
+      "name": "Read Footage Ready",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2480,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "eq.assembled"
+            },
+            {
+              "name": "select",
+              "value": "id,topic_id,topic,niche,channel,status,script,voice_file,footage_urls,video_file,thumbnail_file,notes,created_at"
+            },
+            {
+              "name": "order",
+              "value": "created_at.asc"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d39b5f9b-632c-4696-bbcd-e5351bd31423",
+      "name": "Read Assembled",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3408,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "eq.ready"
+            },
+            {
+              "name": "select",
+              "value": "id,topic_id,topic,niche,channel,status,script,voice_file,footage_urls,video_file,thumbnail_file,notes,created_at"
+            },
+            {
+              "name": "order",
+              "value": "created_at.asc"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "181da20d-f17d-45c5-adb9-b9fb9e8a57fc",
+      "name": "Get Ready Rows",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        4784,
+        1408
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "= 'https://qoasoywrvnrcaznldpxz.supabase.co/storage/v1/object/videos/' + $json.topic_id + '.mp4'",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "video/mp4"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "5c0bd6a4-c7ff-4d3b-81af-a5e5d8bd373a",
+      "name": "Upload Video Storage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2720,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5050/tts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  JSON.stringify({\n    text: $json.script,\n    voice: $json.voice,\n    speed: Number($json.speed) || 1.0,\n    lang: \"en-us\"\n  }) \n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -368,
+        512
+      ],
+      "id": "d461a0d3-ce89-43e0-a982-902f571e468a",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst voiceMap = { 'finance': 'am_adam', 'ai_tech': 'am_michael', 'mindset': 'bm_george' };\nreturn [{ json: { ...row, voice: voiceMap[row.channel] || 'am_adam', speed: 1.00 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -608,
+        512
+      ],
+      "id": "c2a21594-2e3d-47be-9891-ff6a88842a75",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -288,
+        896
+      ],
+      "id": "0fcfdc63-4128-441d-bd46-188570ec48d7",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.pexels.com/videos/search?query={{ encodeURIComponent($json.keyword) }}&per_page=6&orientation=portrait&size=medium",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "etL6XoXRKEaMHD4RLonvb5hg62YXjhQYiAkx6ngKoICIfBp67zpOHsSe"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        864
+      ],
+      "id": "e11f2269-54f0-4e69-9853-dcbfce7145d8",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst urls = items.map(i => i.json.video_url).filter(Boolean);\nconst topicId = items[0].json.topic_id;\nreturn [{ json: { footage_urls: urls.join(','), topic_id: topicId } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        864
+      ],
+      "id": "865dc188-0991-4ba6-8d11-df510ca0d1af",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        896
+      ],
+      "id": "dbacc37c-df38-41a4-b96d-935db8adaedf",
+      "name": "Limit1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  JSON.stringify({\n    \"contents\": [\n      {\n        \"parts\": [\n          {\n            \"text\": \"Extract 6 stock video search terms from this Shorts script.\\n\\nThese will search for VERTICAL PORTRAIT 9:16 videos on Pexels.\\n\\nRules:\\n- 2-4 words each, describing a visual SCENE\\n- Concrete and visual, not abstract\\n- Bad: 'financial freedom', 'success mindset'\\n- Good: 'person counting cash', 'phone banking app', 'coffee laptop morning'\\n\\nScript:\\n\" + $json.script + \"\\n\\nReturn ONLY a JSON array of 6 strings, no markdown:\\n[\\\"term1\\\", \\\"term2\\\", \\\"term3\\\", \\\"term4\\\", \\\"term5\\\", \\\"term6\\\"]\"\n          }\n        ]\n      }\n    ],\n    \n  }) \n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -704,
+        896
+      ],
+      "id": "130485bf-2edc-4d16-84af-75cf54ee3be5",
+      "name": "HTTP Request2",
+      "retryOnFail": true,
+      "maxTries": 4,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UI4LuhB5z1uc76rz",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  const raw = $input.first().json?.candidates?.[0]?.content?.parts?.[0]?.text;\n  \n  if (!raw) {\n    throw new Error(\"No text found in the preceding Gemini node response.\");\n  }\n\n  // Strip out any markdown wrapper code blocks if Gemini ignores instructions\n  const cleaned = raw.replace(/```json\\n?|\\n?/gi, '').trim();\n  const keywords = JSON.parse(cleaned);\n\n  // CHANGED: Using 'Read Approved' to match your actual node name.\n  // Change this string if your Google Sheets node has a different title.\n  const sheetNode = $('Read Voiced').first();\n  const topicId = sheetNode?.json?.topic_id || 'unknown_id';\n\n  if (!Array.isArray(keywords)) {\n    throw new Error(\"Gemini did not return a valid JSON array structure.\");\n  }\n\n  // Format array cleanly for n8n's downstream nodes\n  return keywords.map(keyword => ({ \n    json: { \n      keyword: String(keyword).trim(), \n      topic_id: topicId \n    } \n  }));\n\n} catch (error) {\n  // Gracefully outputs the exact error into n8n for quick debugging\n  return [{ json: { error: error.message } }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        896
+      ],
+      "id": "230830dd-44ed-42fc-a203-c0f331272e5e",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all inputs to maintain tracking indices\nconst items = $input.all();\n\n// Safely grab the videos array from the first input item\nconst videos = items[0]?.json?.videos || [];\n\n// Map over the videos to produce separate rows, passing the pairedItem index\nreturn videos.map((video, index) => {\n    // Find the link that corresponds to a portrait or HD video file\n    const file = video.video_files?.find(f => f.width === 1080 || f.quality === 'hd') || video.video_files?.[0];\n    \n    return {\n        json: {\n            video_url: file ? file.link : null\n        },\n        // CRITICAL: This line tells n8n exactly which input item this came from,\n        // which completely fixes the \"Paired item data unavailable\" error.\n        pairedItem: {\n            item: 0\n        }\n    };\n}).filter(item => item.json.video_url !== null);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        864
+      ],
+      "id": "44c6ec54-1fd4-4cdc-8c2d-ecb0d175e4d0",
+      "name": "Code in JavaScript4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Write an image generation prompt for a YouTube thumbnail.\\n\\nNiche: {{ $json.niche }}\\nTopic: {{ $json.topic }}\\n\\nRequirements:\\n- Photorealistic or cinematic quality\\n- High contrast, bold colors\\n- Clear single focal point\\n- NO text, NO logos, NO watermarks\\n- Works at 200px wide in search results\\n- 16:9 composition\\n\\nVisual style by niche:\\n- Finance: money, banking apps, hands with cash, modern city\\n- AI/Tech: glowing screens, futuristic, laptops, code\\n- Mindset: dramatic landscapes, stoic silhouettes, sunrise, ancient architecture\\n\\nWrite only the prompt. 60 words max.\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -480,
+        1632
+      ],
+      "id": "f7600cab-ff7e-4b6e-bce4-ea71d471408c",
+      "name": "Gemini Thumbnail Prompt",
+      "retryOnFail": true,
+      "maxTries": 4,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PdXCn17M5DuN8u2K",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://image.pollinations.ai/prompt/{{ encodeURIComponent($node['Gemini Thumbnail Prompt'].json.candidates[0].content.parts[0].text + ', YouTube thumbnail, cinematic, vibrant colors, professional photography, 16:9, no text, no logos') }}&width=1280&height=720&nologo=true&model=flux",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -144,
+        1696
+      ],
+      "id": "c1a0b4aa-81c4-401c-8491-ded684d533bd",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Write a YouTube Shorts narration script.\\n\\nNiche: {{ $json.niche }}\\nTopic: {{ $json.topic }}\\n\\nCRITICAL RULES:\\n1. TOTAL: 130–150 words MAXIMUM. Count carefully.\\n2. Write ONLY spoken words. No labels. No directions. No headers.\\n3. First sentence = the hook. Shocking, curious, or bold. No 'hey everyone'.\\n4. Short sentences — 5 to 12 words each.\\n5. End with a question that drives comments OR loops back to the hook.\\n6. No filler: 'basically', 'so', 'like', 'you know', 'actually'.\\n7. 7th grade reading level — clear and direct.\\n\\nSTRUCTURE (no labels in output):\\n- Hook: 2 sentences (0-5 sec)\\n- Tension: 2-3 sentences (5-15 sec)\\n- 3-4 rapid insights (15-45 sec)\\n- Payoff/conclusion (45-55 sec)\\n- Question or loop-back (55-60 sec)\\n\\nBegin the script immediately. Nothing else.\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": { \"temperature\": 0.65, \"maxOutputTokens\": 600 }\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -400,
+        32
+      ],
+      "id": "5c03e80c-e8ec-4f62-aa22-ca8d86d57b80",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "maxTries": 4
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -480,
+        320
+      ],
+      "id": "7bab011f-5237-42a7-b75a-f54325809da8",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "4M8eDpkYLakZqxCU",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "session.token"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -272,
+        336
+      ],
+      "id": "ea03b8b0-fa4a-4055-aa66-5d4c6884984c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "jsCode": "const script = $input.first().json?.output?.trim() || '';\nconst words = script ? script.split(/\\s+/).length : 0;\nconst sourceRow = $('Read Approved').first().json;\nconst topicId = sourceRow?.topic_id || 'unknown_id';\nconst videoId = sourceRow?.id || 'unknown_id';\nlet note = '';\nif (words === 0) {\n  note = 'ERROR: AI Agent returned an empty script';\n} else if (words < 100) {\n  note = 'WARNING: Script short (' + words + ' words)';\n} else if (words > 160) {\n  note = 'WARNING: Script long (' + words + ' words)';\n}\nreturn [{ json: { script, topic_id: topicId, id: videoId, word_count: words, note } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "697ca167-1118-4cbb-8d5c-2deab48c93f0",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        32
+      ],
+      "id": "f6f44c7a-5e98-43dc-901c-2f79e54308e1",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.topic_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c77a3663-aaeb-40b6-b902-0d362b05a95a",
+      "name": "IF — Row Exists1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1248,
+        2192
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Return a JSON object for a YouTube Short. Topic: {{ $json.topic }}\\n\\nRespond with ONLY this exact structure, filled in:\\n{\\\"title\\\":\\\"short title under 55 chars ending with #Shorts\\\",\\\"description\\\":\\\"one sentence hook. one sentence value. What do you think? #Shorts #{{ $json.channel }}\\\",\\\"tags\\\":[\\\"tag1\\\",\\\"tag2\\\",\\\"tag3\\\",\\\"tag4\\\",\\\"tag5\\\"],\\\"categoryId\\\":\\\"27\\\"}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.5,\n    \"maxOutputTokens\": 1500\n  }\n}",
+        "options": {}
+      },
+      "id": "4697a97b-deec-4ff3-bb1a-58c40f6a24e1",
+      "name": "Gemini — Generate Metadata1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -992,
+        2144
+      ],
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PdXCn17M5DuN8u2K",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Safely get candidates array\nconst response = $input.first().json;\n\n// Guard against missing candidates entirely\nif (!response.candidates || response.candidates.length === 0) {\n  throw new Error(\n    'Gemini returned no candidates. Full response: ' +\n    JSON.stringify(response).substring(0, 500)\n  );\n}\n\nconst candidate = response.candidates[0];\n\n// Check finish reason — warn if truncated\nconst finishReason = candidate.finishReason || '';\nif (finishReason === 'MAX_TOKENS') {\n  throw new Error(\n    'Gemini hit MAX_TOKENS and truncated the response. ' +\n    'Increase maxOutputTokens in the Gemini node. ' +\n    'Partial text: ' + (candidate?.content?.parts?.[0]?.text || 'none').substring(0, 300)\n  );\n}\n\n// Get the raw text\nconst geminiRaw = candidate?.content?.parts?.[0]?.text || '';\n\nif (!geminiRaw) {\n  throw new Error(\n    'Gemini text is empty. Candidate: ' +\n    JSON.stringify(candidate).substring(0, 300)\n  );\n}\n\nconsole.log('Raw Gemini text: ' + geminiRaw.substring(0, 500));\n\n// Clean the text\nlet cleaned = geminiRaw\n  .replace(/```json\\n?/gi, '')\n  .replace(/```\\n?/gi, '')\n  // Unescape literal \\n sequences Gemini sometimes returns\n  .replace(/\\\\n/g, ' ')\n  .replace(/\\\\t/g, ' ')\n  .trim();\n\n// Find first { and last } to extract the JSON object\nconst firstBrace = cleaned.indexOf('{');\nconst lastBrace  = cleaned.lastIndexOf('}');\n\nif (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {\n  throw new Error(\n    'Could not find complete JSON object in Gemini response. ' +\n    'This usually means MAX_TOKENS cut off the response. ' +\n    'Cleaned text was: ' + cleaned.substring(0, 400)\n  );\n}\n\nconst jsonString = cleaned.substring(firstBrace, lastBrace + 1);\nconsole.log('Extracted JSON: ' + jsonString.substring(0, 400));\n\n// Parse\nlet meta;\ntry {\n  meta = JSON.parse(jsonString);\n} catch(e) {\n  // Try fixing common Gemini JSON mistakes\n  let fixed = jsonString\n    // Replace single quotes with double quotes\n    .replace(/'/g, '\"')\n    // Remove trailing commas before } or ]\n    .replace(/,(\\s*[}\\]])/g, '$1');\n\n  try {\n    meta = JSON.parse(fixed);\n    console.log('Parsed after fixing common JSON mistakes');\n  } catch(e2) {\n    // Last resort — extract fields with regex\n    const titleMatch = jsonString.match(/\"title\"\\s*:\\s*\"([^\"]+)\"/);\n    if (titleMatch) {\n      meta = {\n        title:       titleMatch[1],\n        description: (jsonString.match(/\"description\"\\s*:\\s*\"([^\"]+)\"/) || [])[1] || '',\n        tags:        [],\n        categoryId:  '27'\n      };\n      console.log('Used regex field extraction as last resort');\n    } else {\n      throw new Error(\n        'All JSON parsing attempts failed.\\n' +\n        'jsonString: ' + jsonString.substring(0, 400) + '\\n' +\n        'Parse error: ' + e.message\n      );\n    }\n  }\n}\n\nconsole.log('Final meta: ' + JSON.stringify(meta).substring(0, 200));\n\n// Get sheet row data\nconst row = $('Get Ready Rows').first().json;\n\nconsole.log('Publishing immediately - no scheduling delay. Channel: ' + (row.channel || 'unknown'));\n\nreturn [{\n  json: {\n    title:          meta.title          || row.topic + ' #Shorts',\n    description:    meta.description    || '',\n    tags:           Array.isArray(meta.tags) ? meta.tags : [],\n    categoryId:     meta.categoryId     || '27',\n    topic_id:       row.topic_id        || '',\n    channel:        row.channel         || '',\n    niche:          row.niche           || '',\n    topic:          row.topic           || '',\n    script:         row.script          || '',\n    video_file:     row.video_file      || '',\n    thumbnail_file: row.thumbnail_file  || '',\n    voice_file:     row.voice_file      || ''\n  }\n}];"
+      },
+      "id": "a0eac049-3fd2-4993-b806-64deb57b1899",
+      "name": "Parse Metadata and Schedule1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -816,
+        1936
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "finance",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Finance Channel"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "ai_tech",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "AI Tech Channel"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "mindset",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Mindset Channel"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c17a72e7-aafc-4584-a52f-96cbbc1b14aa",
+      "name": "Route to YouTube Channel1",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -592,
+        2160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Upload-Content-Type",
+              "value": "video/mp4"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"snippet\": {\n    \"title\": \"{{ $json.title }}\",\n    \"description\": \"{{ $json.description }}\",\n    \"tags\": {{ JSON.stringify($json.tags) }},\n    \"categoryId\": \"{{ $json.categoryId }}\"\n  },\n  \"status\": {\n    \"privacyStatus\": \"public\",\n    \"selfDeclaredMadeForKids\": false,\n    \"madeForKids\": false\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "b4576990-ff12-4754-9f3a-adf6a60bcd18",
+      "name": "YouTube Upload — Finance1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -336,
+        1936
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "VTwNe6B8424VfEGK",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Upload-Content-Type",
+              "value": "video/mp4"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"snippet\": {\n    \"title\": \"{{ $json.title }}\",\n    \"description\": \"{{ $json.description }}\",\n    \"tags\": {{ JSON.stringify($json.tags) }},\n    \"categoryId\": \"{{ $json.categoryId }}\"\n  },\n  \"status\": {\n    \"privacyStatus\": \"public\",\n    \"selfDeclaredMadeForKids\": false,\n    \"madeForKids\": false\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "df086eac-8e3b-4d3d-8680-f996fc6ce53b",
+      "name": "YouTube Upload — AI Tech1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -336,
+        2176
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "vodQu16zXQFMLbXp",
+          "name": "UpgradeAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Upload-Content-Type",
+              "value": "video/mp4"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"snippet\": {\n    \"title\": \"{{ $json.title }}\",\n    \"description\": \"{{ $json.description }}\",\n    \"tags\": {{ JSON.stringify($json.tags) }},\n    \"categoryId\": \"{{ $json.categoryId }}\"\n  },\n  \"status\": {\n    \"privacyStatus\": \"public\",\n    \"selfDeclaredMadeForKids\": false,\n    \"madeForKids\": false\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "a84abac5-c883-4316-b7a8-bfaa551f2f73",
+      "name": "YouTube Upload — Mindset1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -336,
+        2416
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "9IGEHl0ElonsAonN",
+          "name": "UpgradeMind"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract the upload session URL from the response headers\n// YouTube resumable upload returns a Location header\n// which is the URL we use to actually upload the video binary\n\nconst item = $input.first();\n\n// The full response headers are in headers object\nconst headers = item.json.headers || {};\n\n// Location header contains the upload URL\nconst uploadUrl = headers.location || headers.Location || '';\n\nif (!uploadUrl) {\n  throw new Error('No Location header in YouTube response. Headers received: ' + JSON.stringify(headers).substring(0, 300));\n}\n\n// Pass through all existing data plus the upload URL\nconst existing = $('Parse Metadata and Schedule1').first().json;\n\nconsole.log('Upload URL obtained: ' + uploadUrl.substring(0, 80) + '...');\n\nreturn [{\n  json: {\n    ...existing,\n    uploadUrl: uploadUrl\n  }\n}];"
+      },
+      "id": "4f2ea15c-c796-4f3f-9adc-8c05f93b2bcb",
+      "name": "Extract Upload URL1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -112,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst videoFile = \"https://qoasoywrvnrcaznldpxz.supabase.co/storage/v1/object/public/videos/\" + row.video_file + \".mp4\";\nconsole.log('Video URL: ' + videoFile);\nreturn [{ json: { ...row, videoDownloadUrl: videoFile } }];"
+      },
+      "id": "96ea5fac-65a9-4f5a-b70d-b8b30a20bb39",
+      "name": "Build Video Download URL1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.videoDownloadUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "8dbceceb-e925-4da4-818f-fe342e007dfa",
+      "name": "Download Video from Drive1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        336,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('Build Video Download URL1').first().json.uploadUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "video/mp4"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "ec2ad89e-4c37-4573-a00c-4dbec8863479",
+      "name": "Upload Video Binary to YouTube1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        576,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract the YouTube video ID from the upload response\n// After a successful upload YouTube returns the video object\n// containing the video ID we need for the thumbnail upload\n\nconst response = $input.first().json;\n\n// The video ID is in the response body\nconst videoId = response.body?.id || response.id || '';\n\nif (!videoId) {\n  // Log the full response for debugging\n  console.log('Full upload response: ' + JSON.stringify(response).substring(0, 500));\n  throw new Error('Could not extract video ID from YouTube upload response');\n}\n\n// Get metadata from earlier node\nconst meta = $('Parse Metadata and Schedule1').first().json;\n\nconsole.log('Video uploaded and published successfully. YouTube ID: ' + videoId);\n\nreturn [{\n  json: {\n    ...meta,\n    videoId: videoId,\n    youtubeUrl: `https://youtube.com/shorts/${videoId}`\n  }\n}];"
+      },
+      "id": "71b39162-d50a-4ac2-ba43-b509da60cea4",
+      "name": "Extract Video ID1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        768,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst thumbUrl = \"https://qoasoywrvnrcaznldpxz.supabase.co/storage/v1/object/public/thumbnails/\" + row.thumbnail_file + \".jpg\";\nconsole.log('Thumb URL: ' + thumbUrl);\nreturn [{ json: { ...row, thumbDownloadUrl: thumbUrl } }];"
+      },
+      "id": "fd04587f-fe49-4d48-bbce-529a707ca749",
+      "name": "Build Thumbnail Download URL1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        992,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "command": "={{ $json.script }}"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        1376
+      ],
+      "id": "0a09d0d2-8243-4006-9608-fa5cd860ec29",
+      "name": "Execute Command1"
+    },
+    {
+      "parameters": {
+        "fileSelector": "={{ '/home/node/.n8n-files/' + $('Code in JavaScript5').item.json.topic_id + '_final.mp4' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        96,
+        1376
+      ],
+      "id": "fc76add0-eb8c-45e9-8104-ceca7ac17f96",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        1376
+      ],
+      "id": "e525af15-a8a0-4e8e-bf0a-84a9dc67ddc1",
+      "name": "Limit2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst topicId = row.topic_id;\n\nconst baseDir = '/home/node/youtube';\n\n// ==================== FOOTAGE URLS ====================\nconst urls = row.footage_urls\n  ? row.footage_urls.split(',').map(u => u.trim()).filter(Boolean)\n  : [];\n\n// ==================== GOOGLE DRIVE VOICE FILE ====================\nconst voiceShareUrl = 'https://qoasoywrvnrcaznldpxz.supabase.co/storage/v1/object/public/voiceovers/' + row.voice_file + '.wav';\n\nconst voiceDownloadUrl = voiceShareUrl;\n\n// ==================== SAFE SUBTITLE PATH ====================\nconst captionsPath = `${baseDir}/footage/${topicId}_captions.srt`;\nconst captionsPathEscaped = captionsPath.replace(/:/g, '\\\\:');\n\n// ==================== SHELL SCRIPT ====================\nconst script = `#!/bin/bash\n# 'set -e' has been removed so the script doesn't silently crash on minor warnings\n\necho \"=== Assembly start: ${topicId} ===\"\n\nmkdir -p \"${baseDir}/footage\"\nmkdir -p \"${baseDir}/audio\"\nmkdir -p \"${baseDir}/output\"\nmkdir -p \"/home/node/.n8n-files\"\n\n# ==================== DOWNLOAD VOICE ====================\necho \"1. Downloading voiceover...\"\n\n# Using wget without -q so you can see network errors in the n8n execution log\nwget -T 120 -O \"${baseDir}/audio/${topicId}.wav\" \"${voiceDownloadUrl}\" || echo \"WARN: wget voice download returned an error code, checking file anyway...\"\n\nFILESIZE=$(wc -c < \"${baseDir}/audio/${topicId}.wav\" 2>/dev/null || echo 0)\necho \"Voice file size: $FILESIZE bytes\"\n\nif [ \"$FILESIZE\" -lt 5000 ]; then\n  echo \"ERROR: Voice file download failed or is too small.\"\n  exit 1\nfi\n\n# Explicit check for HTML to catch Google Drive permission blocks\nif grep -qi \"<html\" \"${baseDir}/audio/${topicId}.wav\"; then\n  echo \"ERROR: Downloaded file is an HTML page (Google Drive permissions issue or virus scan).\"\n  exit 1\nfi\n\n# ==================== GET AUDIO DURATION ====================\necho \"2. Measuring audio duration...\"\nAUDIO_DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 \"${baseDir}/audio/${topicId}.wav\")\necho \"Audio duration: $AUDIO_DURATION seconds\"\n\nif [ -z \"$AUDIO_DURATION\" ]; then\n  echo \"ERROR: Could not read audio duration\"\n  exit 1\nfi\n\n# Number of footage clips we have URLs for\nCLIP_COUNT=${urls.length}\necho \"Clip count: $CLIP_COUNT\"\n\n# Calculate per-clip duration so ALL clips appear in the final video\n# regardless of how long each source clip originally is.\n# Add 0.5s buffer per clip so the final concat is always >= audio duration\nPER_CLIP_DURATION=$(awk -v dur=\"$AUDIO_DURATION\" -v count=\"$CLIP_COUNT\" 'BEGIN { if (count <= 0) count = 1; printf \"%.2f\", (dur / count) + 0.5 }')\necho \"Per-clip trim duration: $PER_CLIP_DURATION seconds\"\n\n# ==================== DOWNLOAD & NORMALIZE FOOTAGE ====================\necho \"3. Downloading and standardizing footage...\"\n${urls.map((url, i) => `\necho \"Processing clip ${i}...\"\nwget -T 60 -O \"${baseDir}/footage/${topicId}_raw_${i}.mp4\" \"${url}\" || echo \"WARN: Download failed for clip ${i}\"\n\n# If the file successfully downloaded, standardize AND trim it to its fair share of the audio duration\nif [ -s \"${baseDir}/footage/${topicId}_raw_${i}.mp4\" ]; then\n  ffmpeg -nostdin -v warning -y -i \"${baseDir}/footage/${topicId}_raw_${i}.mp4\" -t \"$PER_CLIP_DURATION\" -vf \"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30\" -c:v libx264 -preset ultrafast -crf 23 -an \"${baseDir}/footage/${topicId}_clip_${i}.mp4\" || echo \"WARN: FFmpeg failed to process clip ${i}\"\nelse\n  echo \"WARN: clip ${i} is missing or empty\"\nfi\n`).join('\\n')}\n\n# ==================== CONCAT FILE ====================\necho \"4. Creating concat file...\"\nrm -f \"${baseDir}/footage/${topicId}_concat.txt\"\n\n# Only append clips to the concat file if they were successfully processed by FFmpeg\n${urls.map((_, i) => `\nif [ -s \"${baseDir}/footage/${topicId}_clip_${i}.mp4\" ]; then\n  echo \"file '${baseDir}/footage/${topicId}_clip_${i}.mp4'\" >> \"${baseDir}/footage/${topicId}_concat.txt\"\nfi\n`).join('\\n')}\n\nif [ ! -s \"${baseDir}/footage/${topicId}_concat.txt\" ]; then\n  echo \"ERROR: No footage clips were successfully processed.\"\n  exit 1\nfi\n\n# ==================== WAIT FOR WHISPER ====================\necho \"5. Waiting for Whisper subtitles...\"\nCAPTIONS_FILE=\"${captionsPath}\"\n\nfor i in $(seq 1 90); do\n  if [ -s \"$CAPTIONS_FILE\" ]; then\n    echo \"Captions found!\"\n    break\n  fi\n  echo \"Waiting for captions... attempt $i\"\n  sleep 2\ndone\n\nif [ ! -s \"$CAPTIONS_FILE\" ]; then\n  echo \"ERROR: Whisper captions not found or empty\"\n  exit 1\nfi\n\n# ==================== COMBINE CLIPS ====================\necho \"6. Combining standardized + trimmed clips...\"\n\n# Single line execution to eliminate formatting crash risks\nffmpeg -nostdin -v warning -y -f concat -safe 0 -i \"${baseDir}/footage/${topicId}_concat.txt\" -c copy \"${baseDir}/footage/${topicId}_combined.mp4\" || { echo \"ERROR: FFmpeg combination step failed\"; exit 1; }\n\n# ==================== FINAL RENDER ====================\necho \"7. Burning subtitles + audio...\"\n\n# NOTE: -stream_loop -1 stays here ONLY as a safety net in case the trimmed\n# clips combined are slightly shorter than the audio (e.g. a clip failed download).\n# Since each clip is now trimmed to its fair share + buffer, looping should\n# rarely if ever actually trigger, and all original clips will always be shown.\nffmpeg -nostdin -v warning -y -stream_loop -1 -i \"${baseDir}/footage/${topicId}_combined.mp4\" -i \"${baseDir}/audio/${topicId}.wav\" -map 0:v -map 1:a -c:v libx264 -preset fast -crf 22 -c:a aac -b:a 128k -ar 44100 -vf \"subtitles=${captionsPathEscaped}:force_style='FontName=Arial,FontSize=10,PrimaryColour=&H00FFFFFF&,OutlineColour=&H00000000&,Bold=1,Outline=1,Shadow=0,BorderStyle=0,Alignment=2,MarginV=50'\" -shortest -movflags +faststart \"${baseDir}/output/${topicId}_final.mp4\" || { echo \"ERROR: Final render failed\"; exit 1; }\n\nFINALSIZE=$(wc -c < \"${baseDir}/output/${topicId}_final.mp4\" 2>/dev/null || echo 0)\necho \"Final video size: $FINALSIZE\"\n\nif [ \"$FINALSIZE\" -lt 100000 ]; then\n  echo \"ERROR: Final video generation failed (Size was $FINALSIZE bytes)\"\n  exit 1\nfi\n\n# ==================== CLEANUP ====================\nrm -f \"${baseDir}/footage/${topicId}\"_*.mp4\nrm -f \"${baseDir}/footage/${topicId}_concat.txt\"\nrm -f \"${baseDir}/audio/${topicId}.wav\"\n\necho \"DONE:${baseDir}/output/${topicId}_final.mp4\"\ncp \"/home/node/youtube/output/${topicId}_final.mp4\" \"/home/node/.n8n-files/${topicId}_final.mp4\"\n`;\n\nreturn [\n  {\n    json: {\n      script,\n      outputPath: `${baseDir}/output/${topicId}_final.mp4`,\n      topic_id: topicId\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        1376
+      ],
+      "id": "5d740d38-9f84-4223-8f6d-8df3701af6ae",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "= 'https://qoasoywrvnrcaznldpxz.supabase.co/storage/v1/object/voiceovers/' + $json.topic_id + '.wav'",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "audio/wav"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "39e9c205-be1e-473c-b9d7-26d3c3817e4d",
+      "name": "Upload Voice Storage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        912,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "= 'https://qoasoywrvnrcaznldpxz.supabase.co/storage/v1/object/thumbnails/' + $json.topic_id + '.jpg'",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "image/jpeg"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "15bb28dc-fbd6-4c0c-8e26-cadb27745081",
+      "name": "Upload Thumb Storage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3712,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\n\nconst response = await this.helpers.httpRequest({\n  method: \"PATCH\",\n  url: \"https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos?id=eq.\" + row.id,\n  headers: {\n    \"apikey\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"resolution=merge-duplicates\"\n  },\n  body: {status: \"scripting\", script: row.script}\n});\n\nreturn [{ json: { ...row, patched: true } }];"
+      },
+      "id": "2eee1ed6-366d-4b7d-9ac5-83703b46c369",
+      "name": "Update Scripting",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\n\nconst response = await this.helpers.httpRequest({\n  method: \"PATCH\",\n  url: \"https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos?id=eq.\" + row.id,\n  headers: {\n    \"apikey\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"resolution=merge-duplicates\"\n  },\n  body: {status: \"voiced\", voice_file: row.topic_id}\n});\n\nreturn [{ json: { ...row, patched: true } }];"
+      },
+      "id": "27c3220d-ff0e-4379-820b-6c8f5899dd6e",
+      "name": "Update Voiced",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\n\nconst response = await this.helpers.httpRequest({\n  method: \"PATCH\",\n  url: \"https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos?id=eq.\" + row.id,\n  headers: {\n    \"apikey\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"resolution=merge-duplicates\"\n  },\n  body: {status: \"footage_ready\", footage_urls: row.footage_urls}\n});\n\nreturn [{ json: { ...row, patched: true } }];"
+      },
+      "id": "658db32f-9eaa-414d-9487-bcb6a817a116",
+      "name": "Update Footage Ready",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2272,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\n\nconst response = await this.helpers.httpRequest({\n  method: \"PATCH\",\n  url: \"https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos?id=eq.\" + row.id,\n  headers: {\n    \"apikey\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"resolution=merge-duplicates\"\n  },\n  body: {status: \"assembled\", video_file: row.topic_id}\n});\n\nreturn [{ json: { ...row, patched: true } }];"
+      },
+      "id": "cfb7c6c3-72dd-44cd-afad-7e6b980e659c",
+      "name": "Update Assembled",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3072,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\n\nconst response = await this.helpers.httpRequest({\n  method: \"PATCH\",\n  url: \"https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos?id=eq.\" + row.id,\n  headers: {\n    \"apikey\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"resolution=merge-duplicates\"\n  },\n  body: {status: \"ready\", thumbnail_file: row.topic_id}\n});\n\nreturn [{ json: { ...row, patched: true } }];"
+      },
+      "id": "1ae1ed48-3d96-441c-ad96-29b99ce9a623",
+      "name": "Update Ready",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4208,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\n\nconst response = await this.helpers.httpRequest({\n  method: \"PATCH\",\n  url: \"https://qoasoywrvnrcaznldpxz.supabase.co/rest/v1/videos?id=eq.\" + row.id,\n  headers: {\n    \"apikey\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvYXNveXdydm5yY2F6bmxkcHh6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDI2NzE5MywiZXhwIjoyMDk5ODQzMTkzfQ.BpFiWMdVLP_5mrCXq_6gBfFvtcjbxD__zJQDb-u1Pzc\",\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"resolution=merge-duplicates\"\n  },\n  body: {status: \"published\", yt_title: row.yt_title, yt_description: row.yt_description, yt_tags: row.yt_tags, yt_video_id: row.yt_video_id, scheduled_date: row.scheduled_date}\n});\n\nreturn [{ json: { ...row, patched: true } }];"
+      },
+      "id": "fe7aafd2-dbcd-4b82-9e45-68b5941f2416",
+      "name": "Update Published",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4272,
+        272
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "ReelFlow Automation Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Upload Voice Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Voice Storage": {
+      "main": [
+        [
+          {
+            "node": "Update Voiced",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Scripted": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Update Footage Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Voiced": {
+      "main": [
+        [
+          {
+            "node": "Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript4": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Voiced": {
+      "main": [
+        [
+          {
+            "node": "Read Voiced",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Footage Ready": {
+      "main": [
+        [
+          {
+            "node": "Read Footage Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Thumbnail Prompt": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Assembled": {
+      "main": [
+        [
+          {
+            "node": "Gemini Thumbnail Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Upload Thumb Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Thumb Storage": {
+      "main": [
+        [
+          {
+            "node": "Update Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Ready": {
+      "main": [
+        [
+          {
+            "node": "Get Ready Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Approved": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Update Scripting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Scripting": {
+      "main": [
+        [
+          {
+            "node": "Read Scripted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Ready Rows": {
+      "main": [
+        [
+          {
+            "node": "IF — Row Exists1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — Row Exists1": {
+      "main": [
+        [
+          {
+            "node": "Gemini — Generate Metadata1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini — Generate Metadata1": {
+      "main": [
+        [
+          {
+            "node": "Parse Metadata and Schedule1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Metadata and Schedule1": {
+      "main": [
+        [
+          {
+            "node": "Route to YouTube Channel1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to YouTube Channel1": {
+      "main": [
+        [
+          {
+            "node": "YouTube Upload — Finance1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "YouTube Upload — AI Tech1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "YouTube Upload — Mindset1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Upload — Finance1": {
+      "main": [
+        [
+          {
+            "node": "Extract Upload URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Upload — AI Tech1": {
+      "main": [
+        [
+          {
+            "node": "Extract Upload URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Upload — Mindset1": {
+      "main": [
+        [
+          {
+            "node": "Extract Upload URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Upload URL1": {
+      "main": [
+        [
+          {
+            "node": "Build Video Download URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Video Download URL1": {
+      "main": [
+        [
+          {
+            "node": "Download Video from Drive1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video from Drive1": {
+      "main": [
+        [
+          {
+            "node": "Upload Video Binary to YouTube1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video Binary to YouTube1": {
+      "main": [
+        [
+          {
+            "node": "Extract Video ID1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Video ID1": {
+      "main": [
+        [
+          {
+            "node": "Build Thumbnail Download URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Thumbnail Download URL1": {
+      "main": [
+        [
+          {
+            "node": "Update Published",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command1": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video Storage": {
+      "main": [
+        [
+          {
+            "node": "Update Assembled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Upload Video Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Footage Ready": {
+      "main": [
+        [
+          {
+            "node": "Limit2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Execute Command1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Assembled": {
+      "main": [
+        [
+          {
+            "node": "Read Assembled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0cfb513c-f6df-4b1b-a263-ece2d0f15261",
+  "meta": {
+    "instanceId": "05b31760ab4f73d18e22414f1978b41a986ca31e2338a9675dd3e4046b85936f"
+  },
+  "nodeGroups": [],
+  "id": "iXHNbd7d7NX6gfgi",
+  "tags": []
+}

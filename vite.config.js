@@ -20,6 +20,13 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/n8n-api/, "/api/v1"),
       },
+      // Forward /n8n-rest/* → http://localhost:5678/rest/*
+      // Used to update n8n credentials (Gemini API key, etc.)
+      "/n8n-rest": {
+        target: "http://localhost:5678",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/n8n-rest/, "/rest"),
+      },
     },
   },
 });

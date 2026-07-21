@@ -15,16 +15,32 @@ const CREDENTIAL_MAP = {
   elevenlabs_api_key: [
     {
       id: "4M8eDpkYLakZqxCU",
+      name: "Google Gemini(PaLM) Api account",
       type: "googlePalmApi",
-      buildData: (value) => ({ apiKey: value }),
+      buildData: (value) => ({
+        apiKey: value,
+        allowedDomains: "*",
+        host: "https://generativelanguage.googleapis.com",
+      }),
     },
     {
-      id: "UI4LuhB5z1uc76rz",
+      id: "PdXCn17M5DuN8u2K",
+      name: "Header Auth account",
       type: "httpHeaderAuth",
       buildData: (value) => ({
         name: "x-goog-api-key",
         value,
-        allowedHttpRequestDomains: "all",
+        allowedDomains: "*",
+      }),
+    },
+    {
+      id: "UI4LuhB5z1uc76rz",
+      name: "Header Auth account 2",
+      type: "httpHeaderAuth",
+      buildData: (value) => ({
+        name: "x-goog-api-key",
+        value,
+        allowedDomains: "*",
       }),
     },
   ],
