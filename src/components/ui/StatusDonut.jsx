@@ -1,7 +1,7 @@
 import React from "react";
 import { STATUS_CONFIG } from "../../data/statusConfig";
 
-const ORDER = ["published", "scheduled", "editing", "thumbnail", "footage", "voiceover", "scripting", "topic", "blocked"];
+const ORDER = ["published", "scheduled", "editing", "thumbnail", "footage", "voiceover", "scripting", "topic", "idea", "blocked"];
 
 export default function StatusDonut({ counts, size = 150 }) {
   const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;

@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink, useNavigate, useSearchParams, useLocation } from "react-router-dom";
-import { LayoutDashboard, Video, Settings, KeyRound, Film, Sparkles, LogOut } from "lucide-react";
+import { LayoutDashboard, Video, Settings, Film, Sparkles, LogOut, Lightbulb } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useChannels } from "../../hooks/useChannels";
 import { useVideos } from "../../hooks/useVideos";
@@ -44,11 +44,11 @@ export default function Sidebar() {
         <NavLink to="/" end className={({ isActive }) => `rf-nav-item ${isActive ? "active" : ""}`}>
           <LayoutDashboard size={16} /> Dashboard
         </NavLink>
-        <div className={`rf-nav-item ${location.pathname.startsWith("/video") ? "active" : ""}`}>
+        <NavLink to="/videos" className={({ isActive }) => `rf-nav-item ${isActive || location.pathname.startsWith("/video") ? "active" : ""}`}>
           <Video size={16} /> Videos
-        </div>
-        <NavLink to="/settings" className={({ isActive }) => `rf-nav-item ${isActive ? "active" : ""}`}>
-          <KeyRound size={16} /> API keys
+        </NavLink>
+        <NavLink to="/ideas" className={({ isActive }) => `rf-nav-item ${isActive ? "active" : ""}`}>
+          <Lightbulb size={16} /> Ideas
         </NavLink>
         <NavLink to="/settings" className={({ isActive }) => `rf-nav-item ${isActive ? "active" : ""}`}>
           <Settings size={16} /> Settings

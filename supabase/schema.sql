@@ -117,3 +117,21 @@ begin
 exception
   when others then null;
 end $$;
+
+-- ---------- api_keys migrations ----------
+-- Add Gemini key column (replaces ElevenLabs, which is no longer used).
+alter table api_keys add column if not exists gemini_api_key text;
+
+-- Track which AI provider the user prefers: 'openai' or 'gemini'.
+-- Your n8n workflow should read this field to decide which key to use.
+alter table api_keys add column if not exists ai_provider text not null default 'openai';
+
+
+-- ---------- 2026-07-21: idea status + hook/angle columns ----------
+alter table videos add column if not exists hook text;
+alter table videos add column if not exists angle text;
+
+-- Add 'idea' to the status check constraint
+alter table videos drop constraint if exists videos_status_check;
+alter table videos add constraint videos_status_check
+  check (status in ('idea','approved','topic','scripting','voiceover','footage','editing','thumbnail','scheduled','published','blocked'));

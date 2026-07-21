@@ -13,6 +13,13 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/n8n-webhook/, ""),
       },
+      // Forward /n8n-api/* → http://localhost:5678/api/v1/*
+      // Used to poll workflow execution status
+      "/n8n-api": {
+        target: "http://localhost:5678",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/n8n-api/, "/api/v1"),
+      },
     },
   },
 });

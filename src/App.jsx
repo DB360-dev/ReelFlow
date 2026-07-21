@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AutomationProvider } from "./context/AutomationContext";
 import { isSupabaseConfigured } from "./lib/supabaseClient";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import SetupRequired from "./components/auth/SetupRequired";
@@ -9,7 +10,9 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import Dashboard from "./pages/Dashboard";
+import Ideas from "./pages/Ideas";
 import VideoDetail from "./pages/VideoDetail";
+import Videos from "./pages/Videos";
 import Settings from "./pages/Settings";
 import { createLogger } from "./utils/logger";
 
@@ -52,24 +55,28 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <RouteLogger />
-        <Routes>
-          <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
-          <Route path="/signup" element={<GuestOnly><Signup /></GuestOnly>} />
-          <Route path="/forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
+        <AutomationProvider>
+          <RouteLogger />
+          <Routes>
+            <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
+            <Route path="/signup" element={<GuestOnly><Signup /></GuestOnly>} />
+            <Route path="/forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
 
-          <Route
-            element={
-              <ProtectedRoute>
-                <AppLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/video/:topicId" element={<VideoDetail />} />
-            <Route path="/settings" element={<Settings />} />
-          </Route>
-        </Routes>
+            <Route
+              element={
+                <ProtectedRoute>
+                  <AppLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/ideas" element={<Ideas />} />
+              <Route path="/videos" element={<Videos />} />
+              <Route path="/video/:topicId" element={<VideoDetail />} />
+              <Route path="/settings" element={<Settings />} />
+            </Route>
+          </Routes>
+        </AutomationProvider>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -1,16 +1,24 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { triggerN8nSync, isN8nConfigured } from "../lib/n8nClient";
+import { pollWorkflowExecution, isN8nApiConfigured } from "../lib/n8nApi";
 import { supabase } from "../lib/supabaseClient";
 import { createLogger } from "../utils/logger";
 
 const log = createLogger("useSync");
 
-export function useSync({ onSuccess } = {}) {
+const SYNC_WORKFLOW_ID = "78a371ea-84fa-4bb0-8a92-89b2d0df37d2";
+
+export function useSync({ onSuccess, onDone } = {}) {
   const { session, user } = useAuth();
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState(null);
   const [lastSyncedAt, setLastSyncedAt] = useState(null);
+  const cancelPollRef = useRef(null);
+
+  useEffect(() => {
+    return () => cancelPollRef.current?.();
+  }, []);
 
   const sync = useCallback(
     async (channelId) => {
@@ -61,13 +69,23 @@ export function useSync({ onSuccess } = {}) {
         setLastSyncedAt(syncedAt);
         log.info("sync finished", { syncedAt: syncedAt.toISOString(), result });
         onSuccess?.(syncedAt);
+
+        if (isN8nApiConfigured) {
+          cancelPollRef.current = pollWorkflowExecution(SYNC_WORKFLOW_ID, {
+            onSuccess: () => { setSyncing(false); onDone?.(); },
+            onError: (msg) => { setError(msg); setSyncing(false); onDone?.(); },
+            onTimeout: () => { setSyncing(false); onDone?.(); },
+          });
+        } else {
+          setSyncing(false);
+        }
+
         return true;
       } catch (err) {
         log.error("sync failed", { error: err.message });
         setError(err.message || "Sync failed.");
-        return false;
-      } finally {
         setSyncing(false);
+        return false;
       }
     },
     [session?.access_token, user, onSuccess]

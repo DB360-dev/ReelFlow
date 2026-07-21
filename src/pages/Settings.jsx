@@ -1,23 +1,44 @@
 import React, { useEffect, useState } from "react";
 import {
   KeyRound, Save, CheckCircle2, AlertCircle, Eye, EyeOff,
-  Plus, Trash2, RefreshCw, Youtube, Radio,
+  Plus, Trash2, RefreshCw, Youtube, Radio, Brain, Zap,
 } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import { useAuth } from "../context/AuthContext";
 import { useChannels } from "../hooks/useChannels";
 import { useVideos } from "../hooks/useVideos";
 import { useSync } from "../hooks/useSync";
+import { syncAllKeysToN8n } from "../lib/n8nCredentials";
 import { fmtDate } from "../utils/format";
 import { createLogger } from "../utils/logger";
 
 const log = createLogger("Settings");
 
+// Removed: elevenlabs_api_key (using Kokoro Server via n8n instead)
+// Added: gemini_api_key, ai_provider toggle
 const KEY_FIELDS = [
-  { id: "openai_api_key", label: "OpenAI API key", hint: "Used to generate scripts and titles." },
-  { id: "elevenlabs_api_key", label: "ElevenLabs API key", hint: "Used to generate voiceovers." },
-  { id: "youtube_api_key", label: "YouTube Data API key", hint: "Used to fetch channel data and upload videos." },
-  { id: "stock_footage_api_key", label: "Stock footage API key", hint: "Used to source b-roll (Pexels, Pixabay, etc.)." },
+  {
+    id: "openai_api_key",
+    label: "OpenAI API key",
+    hint: "Used by n8n to generate scripts, titles, and descriptions with GPT.",
+    provider: "openai",
+  },
+  {
+    id: "elevenlabs_api_key",
+    label: "Google Gemini API key",
+    hint: "Used by n8n to generate content with Gemini Pro / Flash.",
+    provider: "gemini",
+  },
+  {
+    id: "youtube_api_key",
+    label: "YouTube Data API key",
+    hint: "Used by your n8n workflow to read channel stats, video data, and upload videos to YouTube.",
+  },
+  {
+    id: "stock_footage_api_key",
+    label: "Stock footage API key",
+    hint: "Used to source b-roll clips (Pexels, Pixabay, etc.).",
+  },
 ];
 
 const CHANNEL_COLORS = ["var(--amber)", "var(--cyan)", "var(--mint)", "var(--rose)", "var(--violet)"];
@@ -45,6 +66,9 @@ export default function Settings() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null);
+
+  // AI provider: "openai" | "gemini"
+  const aiProvider = values.ai_provider || "openai";
 
   const [channelName, setChannelName] = useState("");
   const [channelSlug, setChannelSlug] = useState("");
@@ -77,15 +101,26 @@ export default function Settings() {
     setValues((prev) => ({ ...prev, [id]: val }));
   }
 
+  function toggleAiProvider() {
+    const next = aiProvider === "openai" ? "gemini" : "openai";
+    setValues((prev) => ({ ...prev, ai_provider: next }));
+  }
+
   async function handleSave(e) {
     e.preventDefault();
     setStatus(null);
     setSaving(true);
-    log.info("saving api_keys", { userId: user.id });
+
+    // Exclude ai_provider — saved separately, not part of api_keys table
+    const { ai_provider: _, ...apiKeyValues } = values;
+    log.info("saving api_keys", { userId: user.id, ai_provider: values.ai_provider });
 
     const { error } = await supabase
       .from("api_keys")
-      .upsert({ user_id: user.id, ...values, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+      .upsert(
+        { user_id: user.id, ...apiKeyValues, updated_at: new Date().toISOString() },
+        { onConflict: "user_id" }
+      );
 
     setSaving(false);
     if (error) {
@@ -93,7 +128,20 @@ export default function Settings() {
       setStatus({ type: "error", message: error.message });
     } else {
       log.info("api_keys saved", { userId: user.id });
-      setStatus({ type: "success", message: "Keys saved. They're only ever readable by your account." });
+
+      // Sync keys to n8n so workflows use the updated values
+      const syncResults = await syncAllKeysToN8n(values).catch((e) => {
+        log.error("n8n credential sync failed", { error: e.message });
+        return null;
+      });
+
+      const synced = syncResults?.filter((r) => r.ok).length ?? 0;
+      const failed = syncResults?.filter((r) => !r.ok).length ?? 0;
+      const syncNote = syncResults
+        ? ` Synced ${synced} credential${synced !== 1 ? "s" : ""} to n8n${failed ? ` (${failed} failed).` : "."}`
+        : "";
+
+      setStatus({ type: "success", message: `Keys saved.${syncNote}` });
     }
   }
 
@@ -156,6 +204,7 @@ export default function Settings() {
       <div className="rf-eyebrow" style={{ marginBottom: 6 }}>Settings</div>
       <h1 className="rf-display" style={{ fontSize: 34, marginBottom: 22 }}>Account &amp; integrations</h1>
 
+      {/* ── YouTube channels ── */}
       <section style={{ marginBottom: 32 }}>
         <h2 className="rf-panel-title" style={{ marginBottom: 6 }}>YouTube channels</h2>
         <p style={{ fontSize: 13.5, color: "var(--text-dim)", marginBottom: 16, maxWidth: 640 }}>
@@ -265,7 +314,9 @@ export default function Settings() {
                   onChange={(e) => setYoutubeChannelId(e.target.value)}
                 />
               </div>
-              <span className="rf-field-hint">Used by your n8n workflow to fetch videos and stats from YouTube.</span>
+              <span className="rf-field-hint">
+                Used by your n8n workflow to fetch video stats and analytics from YouTube. Find it at youtube.com → Your Channel → About.
+              </span>
             </label>
 
             <label className="rf-field">
@@ -300,10 +351,12 @@ export default function Settings() {
         </div>
       </section>
 
+      {/* ── API keys ── */}
       <section>
         <h2 className="rf-panel-title" style={{ marginBottom: 6 }}>API keys</h2>
         <p style={{ fontSize: 13.5, color: "var(--text-dim)", marginBottom: 16, maxWidth: 560 }}>
           Your automation runs on your own accounts. Keys are stored per-user with row-level security — no one else on this platform can read them.
+          Voiceovers are handled by your Kokoro Server — no ElevenLabs key needed.
         </p>
 
         <div className="rf-panel" style={{ maxWidth: 560 }}>
@@ -311,29 +364,89 @@ export default function Settings() {
             <div className="rf-loading">Loading your keys…</div>
           ) : (
             <form className="rf-form" onSubmit={handleSave}>
-              {KEY_FIELDS.map((f) => (
-                <label className="rf-field" key={f.id}>
-                  <span className="rf-field-label">{f.label}</span>
-                  <div className="rf-input-wrap">
-                    <KeyRound size={15} />
-                    <input
-                      type={reveal[f.id] ? "text" : "password"}
-                      value={values[f.id] || ""}
-                      placeholder="sk-…"
-                      onChange={(e) => handleChange(f.id, e.target.value)}
-                    />
-                    <button
-                      type="button"
-                      className="rf-input-icon-btn"
-                      onClick={() => setReveal((r) => ({ ...r, [f.id]: !r[f.id] }))}
-                      aria-label={reveal[f.id] ? "Hide key" : "Show key"}
-                    >
-                      {reveal[f.id] ? <EyeOff size={14} /> : <Eye size={14} />}
-                    </button>
-                  </div>
-                  <span className="rf-field-hint">{f.hint}</span>
-                </label>
-              ))}
+
+              {/* ── AI Provider toggle ── */}
+              <div className="rf-field" style={{ marginBottom: 18 }}>
+                <span className="rf-field-label">AI provider</span>
+                <div className="rf-provider-toggle">
+                  <button
+                    type="button"
+                    className={`rf-provider-btn ${aiProvider === "openai" ? "active" : ""}`}
+                    onClick={() => setValues((p) => ({ ...p, ai_provider: "openai" }))}
+                  >
+                    <Zap size={14} /> OpenAI
+                  </button>
+                  <button
+                    type="button"
+                    className={`rf-provider-btn ${aiProvider === "gemini" ? "active" : ""}`}
+                    onClick={() => setValues((p) => ({ ...p, ai_provider: "gemini" }))}
+                  >
+                    <Brain size={14} /> Gemini
+                  </button>
+                </div>
+                <span className="rf-field-hint">
+                  Your n8n workflow will use the <strong>{aiProvider === "openai" ? "OpenAI" : "Gemini"}</strong> key for all content generation. Both keys are saved — switch anytime.
+                </span>
+              </div>
+
+              {/* Key fields — show active provider's key first */}
+              {KEY_FIELDS
+                .slice()
+                .sort((a, b) => {
+                  // Active provider key rises to top
+                  if (a.provider === aiProvider) return -1;
+                  if (b.provider === aiProvider) return 1;
+                  return 0;
+                })
+                .map((f) => (
+                  <label
+                    className="rf-field"
+                    key={f.id}
+                    style={
+                      f.provider && f.provider !== aiProvider
+                        ? { opacity: 0.45 }
+                        : undefined
+                    }
+                  >
+                    <span className="rf-field-label">
+                      {f.label}
+                      {f.provider === aiProvider && (
+                        <span
+                          style={{
+                            marginLeft: 8,
+                            fontSize: 10,
+                            fontWeight: 700,
+                            background: "var(--amber)",
+                            color: "#000",
+                            borderRadius: 4,
+                            padding: "1px 6px",
+                            verticalAlign: "middle",
+                          }}
+                        >
+                          ACTIVE
+                        </span>
+                      )}
+                    </span>
+                    <div className="rf-input-wrap">
+                      <KeyRound size={15} />
+                      <input
+                        type={reveal[f.id] ? "text" : "password"}
+                        value={values[f.id] || ""}
+                        placeholder="sk-…"
+                        onChange={(e) => handleChange(f.id, e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="rf-input-icon-btn"
+                        onClick={() => setReveal((r) => ({ ...r, [f.id]: !r[f.id] }))}
+                        aria-label={reveal[f.id] ? "Hide key" : "Show key"}
+                      >
+                        {reveal[f.id] ? <EyeOff size={14} /> : <Eye size={14} />}
+                      </button>
+                    </div>
+                    <span className="rf-field-hint">{f.hint}</span>
+                  </label>
+                ))}
 
               {status && (
                 <div className={status.type === "success" ? "rf-form-success" : "rf-form-error"}>
