@@ -6,12 +6,17 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      // Forward /n8n-webhook/* → http://localhost:5678/*
+      // Forward /n8n-webhook/* → http://localhost:5678/webhook/*
       // This avoids CORS — the browser sees a same-origin request.
+      "/n8n-webhook-test": {
+        target: "http://localhost:5678",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/n8n-webhook-test/, "/webhook-test"),
+      },
       "/n8n-webhook": {
         target: "http://localhost:5678",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/n8n-webhook/, ""),
+        rewrite: (path) => path.replace(/^\/n8n-webhook/, "/webhook"),
       },
       // Forward /n8n-api/* → http://localhost:5678/api/v1/*
       // Used to poll workflow execution status

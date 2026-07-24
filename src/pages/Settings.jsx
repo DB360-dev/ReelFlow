@@ -296,11 +296,15 @@ export default function Settings() {
                 <Radio size={15} />
                 <input
                   type="text"
+                  required
                   value={channelSlug}
                   placeholder="techpulse"
                   onChange={(e) => setChannelSlug(slugify(e.target.value))}
                 />
               </div>
+              <span className="rf-field-hint">
+                Identifies your channel's niche across n8n workflows.
+              </span>
             </label>
 
             <label className="rf-field">
@@ -309,13 +313,14 @@ export default function Settings() {
                 <Youtube size={15} />
                 <input
                   type="text"
+                  required
                   value={youtubeChannelId}
                   placeholder="UCxxxxxxxxxxxxxxxx"
                   onChange={(e) => setYoutubeChannelId(e.target.value)}
                 />
               </div>
               <span className="rf-field-hint">
-                Used by your n8n workflow to fetch video stats and analytics from YouTube. Find it at youtube.com → Your Channel → About.
+                Find it at youtube.com → Your Channel → About. Required for n8n to fetch video data.
               </span>
             </label>
 

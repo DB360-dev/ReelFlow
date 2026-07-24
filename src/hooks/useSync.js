@@ -40,11 +40,28 @@ export function useSync({ onSuccess, onDone } = {}) {
       setError(null);
 
       try {
+        let channelName = null;
+        let channelYoutubeId = null;
+        if (channelId && supabase) {
+          const { data } = await supabase
+            .from("channels")
+            .select("name, youtube_channel_id")
+            .eq("user_id", user.id)
+            .eq("id", channelId)
+            .maybeSingle();
+          if (data) {
+            channelName = data.name;
+            channelYoutubeId = data.youtube_channel_id;
+          }
+        }
+
         const result = await log.timed(`sync channel=${channelId ?? "all"}`, () =>
           triggerN8nSync({
             accessToken: session.access_token,
             userId: user.id,
             channelId,
+            channelName,
+            channelYoutubeId,
           })
         );
 

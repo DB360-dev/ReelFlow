@@ -1,13 +1,14 @@
-import React from "react";
-import { Search, Radio } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { Search, Radio, LogOut } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
-/**
- * Pass automationRunning=true when an n8n call is in-flight
- * so the indicator only lights up for real activity.
- */
 export default function Topbar({ automationRunning = false }) {
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
   const label = user?.user_metadata?.full_name || user?.email || "Signed in";
   const initials = label
     .split(/[\s@]+/)
@@ -15,6 +16,22 @@ export default function Topbar({ automationRunning = false }) {
     .slice(0, 2)
     .map((s) => s[0]?.toUpperCase())
     .join("");
+
+  useEffect(() => {
+    function handleClick(e) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    }
+    if (menuOpen) document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [menuOpen]);
+
+  async function handleSignOut() {
+    setMenuOpen(false);
+    await signOut();
+    navigate("/login");
+  }
 
   return (
     <div className="rf-topbar">
@@ -28,7 +45,23 @@ export default function Topbar({ automationRunning = false }) {
             </span>
           </>
         )}
-        <div className="rf-avatar" title={label}>{initials || "U"}</div>
+        <div className="rf-avatar-wrapper" ref={menuRef}>
+          <div
+            className="rf-avatar"
+            title={label}
+            onClick={() => setMenuOpen((o) => !o)}
+            style={{ cursor: "pointer" }}
+          >
+            {initials || "U"}
+          </div>
+          {menuOpen && (
+            <div className="rf-avatar-dropdown">
+              <div className="rf-dropdown-item" onClick={handleSignOut}>
+                <LogOut size={14} /> Sign out
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

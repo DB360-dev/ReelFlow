@@ -90,11 +90,17 @@ function webhookUrlFor(path) {
 }
 
 /** Sync channel data from YouTube via n8n. */
-export async function triggerN8nSync({ accessToken, userId, channelId, action = "sync" }) {
+export async function triggerN8nSync({ accessToken, userId, channelId, channelName, channelYoutubeId, action = "sync" }) {
   return callWebhook({
     accessToken,
     label: `sync(${action})`,
-    payload: { action, user_id: userId, channel_id: channelId ?? null },
+    payload: {
+      action,
+      user_id: userId,
+      channel_id: channelId ?? null,
+      channel_name: channelName ?? null,
+      channel_youtube_id: channelYoutubeId ?? null,
+    },
     url: webhookUrl,
   });
 }

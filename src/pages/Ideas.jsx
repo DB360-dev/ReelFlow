@@ -1,6 +1,6 @@
 import React, { useMemo, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { RefreshCw, Sparkles, Lightbulb, AlertCircle, CheckSquare } from "lucide-react";
+import { RefreshCw, Sparkles, Lightbulb, AlertCircle, CheckSquare, Trash2 } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import { useVideos } from "../hooks/useVideos";
 import { useChannels } from "../hooks/useChannels";
@@ -18,6 +18,8 @@ export default function Ideas() {
   const { setGeneratingIdeas } = useAutomationContext();
   const [approvingId, setApprovingId] = useState(null);
   const [approveError, setApproveError] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState(null);
   const {
     generateIdeas,
     generatingIdeas,
@@ -53,6 +55,27 @@ export default function Ideas() {
       setApproveError(err?.message || "Approval failed");
     } finally {
       setApprovingId(null);
+      refetch();
+    }
+  }
+
+  async function handleDelete(video) {
+    if (!supabase) return;
+    if (!window.confirm(`Delete idea "${video.topic || "Untitled"}"?`)) return;
+    setDeletingId(video.id);
+    setDeleteError(null);
+    try {
+      const { error: deleteErr } = await supabase
+        .from("videos")
+        .delete()
+        .eq("id", video.id);
+      if (deleteErr) throw deleteErr;
+      log.info("idea deleted", { topic_id: video.topic_id });
+    } catch (err) {
+      log.error("delete failed", err);
+      setDeleteError(err?.message || "Deletion failed");
+    } finally {
+      setDeletingId(null);
       refetch();
     }
   }
@@ -102,9 +125,9 @@ export default function Ideas() {
         </div>
       )}
 
-      {approveError && (
+      {(approveError || deleteError) && (
         <div className="rf-form-error" style={{ marginBottom: 16 }}>
-          <AlertCircle size={14} /> {approveError}
+          <AlertCircle size={14} /> {approveError || deleteError}
         </div>
       )}
 
@@ -150,19 +173,34 @@ export default function Ideas() {
                       <span style={{ color: "var(--text-faint)" }}>Angle: </span>{v.angle}
                     </div>
                   )}
-                  <button
-                    type="button"
-                    className="rf-btn-primary"
-                    style={{ marginTop: 10, width: "100%" }}
-                    disabled={approvingId === v.id}
-                    onClick={() => handleApprove(v)}
-                  >
-                    {approvingId === v.id ? (
-                      <><RefreshCw size={13} className="rf-spin" /> Approving…</>
-                    ) : (
-                      <><CheckSquare size={13} /> Approve</>
-                    )}
-                  </button>
+                  <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
+                    <button
+                      type="button"
+                      className="rf-btn-primary"
+                      style={{ flex: 1 }}
+                      disabled={approvingId === v.id || deletingId === v.id}
+                      onClick={() => handleApprove(v)}
+                    >
+                      {approvingId === v.id ? (
+                        <><RefreshCw size={13} className="rf-spin" /> Approving…</>
+                      ) : (
+                        <><CheckSquare size={13} /> Approve</>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      className="rf-btn-ghost rf-btn-danger"
+                      disabled={deletingId === v.id || approvingId === v.id}
+                      onClick={() => handleDelete(v)}
+                      title="Delete idea"
+                    >
+                      {deletingId === v.id ? (
+                        <><RefreshCw size={13} className="rf-spin" /></>
+                      ) : (
+                        <Trash2 size={13} />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             );

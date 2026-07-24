@@ -152,6 +152,21 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: center;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; color: #062622;
 }
+.rf-avatar-wrapper { position: relative; }
+.rf-avatar-dropdown {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: 6px; min-width: 150px;
+  box-shadow: 0 12px 40px -8px rgba(0,0,0,0.5);
+  z-index: 100;
+}
+.rf-dropdown-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 7px; font-size: 13px;
+  color: var(--text-dim); cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.rf-dropdown-item:hover { background: var(--surface-hover); color: var(--coral); }
 .rf-page { padding: 28px 32px 60px; max-width: 1320px; }
 .rf-loading { color: var(--text-faint); font-size: 13px; padding: 24px 0; }
 
